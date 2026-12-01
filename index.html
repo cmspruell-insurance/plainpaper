@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlainPaper — Any letter. Plain English.</title>
+<meta name="description" content="Photograph any confusing letter — a medical bill, an insurance notice, an HOA letter — and get back a plain-English breakdown: what it is, what you owe or must do, the deadline, and the exact next step.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<meta property="og:title" content="PlainPaper — Any letter. Plain English.">
+<meta property="og:description" content="Snap a photo of any confusing letter and get a plain-English breakdown: what it is, what you owe or must do, the deadline, and the exact next step.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://plainpaper.goldtouchstudio.com/">
+<meta property="og:url" content="https://plainpaper.goldtouchstudio.com/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF6EF; --paper:#FFFDF8; --ink:#26324B; --navy:#1E2A44; --navy2:#2C3D63;
+  --amber:#E9A13B; --amber-soft:#FBEED3; --slate-soft:#E4E9F2; --line:#EAE1D0;
+  --shadow:0 10px 30px rgba(38,50,75,.10); --shadow-lg:0 22px 50px rgba(38,50,75,.16);
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;color:var(--navy);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4.5vw,2.5rem);text-align:center;margin-bottom:.4em}
+.sub{text-align:center;max-width:620px;margin:0 auto 2.2em;color:#54617C;font-size:1.08rem}
+section{padding:64px 0}
+.btn{display:inline-block;background:var(--amber);color:#3A2703;font-weight:900;padding:16px 34px;border-radius:999px;text-decoration:none;font-size:1.1rem;box-shadow:0 8px 20px rgba(233,161,59,.4);transition:transform .15s,box-shadow .15s;border:none;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(233,161,59,.45)}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(30,42,68,.3)}
+/* header */
+header{padding:10px 0 2px}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.2rem;color:var(--navy)}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:var(--navy);display:grid;place-items:center;box-shadow:var(--shadow)}
+.nav a.cta{font-weight:800;color:var(--navy);text-decoration:none;background:var(--slate-soft);padding:7px 14px;border-radius:999px;font-size:.92rem}
+/* hero */
+.hero{text-align:center;padding:44px 0 30px}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4rem);max-width:820px;margin:0 auto .35em}
+.hero h1 .hl{color:var(--amber);text-shadow:0 2px 0 rgba(233,161,59,.25)}
+.hero p.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);color:#54617C;max-width:640px;margin:0 auto 1.6em}
+/* sample breakdown card */
+.sample{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);max-width:640px;margin:34px auto 0;padding:30px 26px 24px;position:relative;overflow:hidden;text-align:left}
+.sample:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--navy),var(--amber))}
+.sample .stamp{position:absolute;top:20px;right:20px;font-size:.72rem;font-weight:900;letter-spacing:.12em;color:#B07E1E;background:var(--amber-soft);padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.sample h3{font-size:1.2rem;margin-bottom:.15em;padding-right:110px}
+.sample .from{color:#8A94A9;font-size:.92rem;margin-bottom:1.1em}
+.brow{display:flex;gap:12px;padding:11px 0;border-top:1.5px dashed var(--line)}
+.brow .bic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--slate-soft);display:grid;place-items:center}
+.brow .bic.amber{background:var(--amber-soft)}
+.brow .bl{flex:none;width:118px;font-weight:900;color:var(--navy);font-size:.95rem;padding-top:2px}
+.brow .bv{flex:1;color:#43506B;font-size:.97rem}
+.redact{display:inline-block;background:#26324B;color:transparent;border-radius:4px;padding:0 8px;user-select:none;font-size:.85em}
+.sample .fine{margin-top:14px;color:#8A94A9;font-size:.85rem}
+/* watched-sender story strip */
+.story-strip{background:var(--amber-soft);border:2px dashed #E4B95E;border-radius:16px;padding:13px 16px;margin-bottom:6px;color:#43506B;font-size:.95rem;line-height:1.65}
+.story-strip .ss-label{display:block;font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#B07E1E;margin-bottom:4px}
+.story-strip b{color:var(--navy)}
+.story-strip .ss-arrow{color:#B07E1E;font-weight:900}
+/* generic cards */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow);transition:transform .18s}
+.card:hover{transform:translateY(-4px)}
+.card .icon{width:52px;height:52px;border-radius:16px;background:var(--slate-soft);display:grid;place-items:center;margin-bottom:14px}
+.card .icon.amber{background:var(--amber-soft)}
+.card h3{font-size:1.12rem;margin-bottom:.35em}
+.card p{color:#54617C;font-size:.96rem}
+.card ul{list-style:none;color:#54617C;font-size:.95rem}
+.card ul li{padding:3px 0 3px 20px;position:relative}
+.card ul li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+/* pricing */
+.price{max-width:760px;margin:0 auto}
+.pcard{text-align:left;position:relative}
+.pcard .amt{font-size:2.3rem;font-weight:900;color:var(--navy)}
+.pcard .amt small{font-size:1rem;color:#8A94A9;font-weight:700}
+.pcard.pop{border:2.5px solid var(--amber);box-shadow:var(--shadow-lg)}
+.pcard .pbtn{margin-top:18px;display:inline-block;font-weight:900;text-decoration:none;padding:12px 26px;border-radius:999px;background:var(--slate-soft);color:var(--navy)}
+.pcard.pop .pbtn{background:var(--amber);color:#3A2703}
+.tag{position:absolute;top:-14px;right:20px;background:var(--amber);color:#3A2703;font-weight:900;font-size:.78rem;padding:5px 14px;border-radius:999px;letter-spacing:.04em}
+/* faq */
+.faq{max-width:680px;margin:0 auto}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px;box-shadow:var(--shadow)}
+summary{font-weight:800;color:var(--navy);cursor:pointer;font-size:1.02rem}
+details p{color:#54617C;margin-top:8px;font-size:.96rem}
+/* cta + footer */
+.cta-band{text-align:center;background:linear-gradient(160deg,var(--navy2),#131E33);border-radius:30px;padding:52px 26px;color:#fff;box-shadow:var(--shadow-lg)}
+.cta-band h2{color:#fff}
+.cta-band p{color:#C9D2E4;margin-bottom:1.6em}
+.cta-band .fine{margin-top:14px;font-size:.9rem;color:#93A1BC}
+footer{text-align:center;padding:16px 0 18px;color:#8A94A9;font-size:.85rem}
+.workshop-sub{text-align:center;max-width:620px;margin:0 auto 2em;color:#54617C;font-size:1.08rem}
+.workshop-grid{display:grid;gap:14px;max-width:860px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.workshop-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;text-decoration:none;box-shadow:var(--shadow)}
+.workshop-card .w-name{display:block;font-size:1.1rem;font-weight:900;color:var(--navy);margin-bottom:2px}
+.workshop-card .w-desc{display:block;color:#54617C;font-size:.95rem}
+.workshop-main{text-align:center;color:#8A94A9;font-size:.92rem;margin-top:20px}
+.workshop-main a{color:var(--navy);font-weight:800}
+/* how it works (visual steps) */
+.how-card{padding:0 0 24px;overflow:hidden}
+.how-card img{display:block;width:100%;height:190px;object-fit:cover}
+.how-body{padding:20px 22px 0}
+.step-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#3A2703;font-weight:900;font-size:1.05rem;margin-bottom:10px;box-shadow:0 4px 10px rgba(233,161,59,.4)}
+/* what it does for you (benefits) */
+.benefit{display:flex;gap:26px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);padding:28px;max-width:900px;margin:0 auto}
+.benefit img{width:300px;max-width:42%;border-radius:18px;flex:none}
+.benefit .brows{flex:1}
+.brow2{display:flex;gap:14px;padding:13px 0;border-top:1.5px dashed var(--line)}
+.brow2:first-child{border-top:none;padding-top:0}
+.bicon{flex:none;width:40px;height:40px;border-radius:12px;background:var(--amber-soft);display:grid;place-items:center}
+.brow2 h3{font-size:1.08rem;margin-bottom:.2em}
+.brow2 p{color:#54617C;font-size:.96rem}
+.honest{max-width:760px;margin:16px auto 0;text-align:center;color:#8A94A9;font-size:.88rem}
+/* watch this sender */
+.watch-demo{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);max-width:640px;margin:0 auto;padding:30px 26px 24px;position:relative;overflow:hidden;text-align:left}
+.watch-demo:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--navy),var(--amber))}
+.watch-btn{display:inline-block;background:var(--navy);color:#fff;font:inherit;font-weight:900;padding:12px 24px;border-radius:999px;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(30,42,68,.3)}
+.watch-btn.watching{background:var(--amber);color:#3A2703;box-shadow:0 8px 20px rgba(233,161,59,.4)}
+.watch-link{display:none;margin-top:16px;background:var(--amber-soft);border:2px dashed #E4B95E;border-radius:16px;padding:14px 16px;color:#43506B;font-size:.96rem}
+.watch-link.show{display:block}
+.watch-link b{color:var(--navy)}
+@media (max-width:640px){.benefit{flex-direction:column}.benefit img{max-width:100%;width:100%}}
+@media (max-width:560px){section{padding:46px 0}.brow{flex-wrap:wrap}.brow .bl{width:100%}}
+</style>
+
+<style id="ux-usability">
+body{font-size:17px;line-height:1.6}
+.ux-nav{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.97);color:#16161f;border-bottom:1px solid rgba(0,0,0,.14);font-family:inherit}
+.ux-nav .ux-brand{font-weight:800;font-size:1rem;white-space:nowrap}
+.ux-nav .ux-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.ux-nav .ux-links a{color:#16161f;text-decoration:none;font-weight:600;font-size:.95rem}
+.ux-nav .ux-links a:hover{text-decoration:underline}
+.ux-nav a.ux-join{background:#16161f;color:#fff!important;padding:10px 16px;border-radius:999px;font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+.ux-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px auto 6px;max-width:880px;padding:10px 14px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.16);border-radius:12px;font-size:.98rem;color:#16161f}
+.ux-steps a{color:#16161f;font-weight:600;text-decoration:none}
+.ux-steps a b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.ux-steps span{opacity:.6;font-weight:700}
+.ux-demote{background:transparent!important;box-shadow:none!important;border:1.5px solid currentColor!important}
+@media (max-width:560px){.ux-nav .ux-links{gap:9px}.ux-nav .ux-links a{font-size:.88rem}}
+</style>
+<style data-polish="2026">
+/* ==== polish-2026: visual depth layer (accent #1E2A44) ==== */
+::selection{background:#1E2A44;color:#fff}
+.hero{position:relative;isolation:isolate;box-shadow:inset 0 -1px 0 rgba(30,25,20,.05),inset 0 30px 60px -30px #1E2A4440}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px 300px at 88% -6%,#1E2A4430,transparent 62%),radial-gradient(520px 320px at -8% 108%,#E9A13B26,transparent 60%)}
+.hero img{filter:drop-shadow(0 14px 22px rgba(31,27,20,.18))}
+h1,h2{text-wrap:balance}
+button,a[class*="btn"],[class*="card"],[class*="tile"],input,select,textarea{transition:transform .18s ease,box-shadow .25s ease,filter .18s ease}
+@media (hover:hover){
+  button:hover,a[class*="btn"]:hover{transform:translateY(-1px);filter:brightness(1.045)}
+}
+button:active,a[class*="btn"]:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #1E2A44;outline-offset:2px;border-radius:6px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:9990;pointer-events:none;background:linear-gradient(90deg,#1E2A44,#E9A13B)}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .hero::before{animation:polishGlow 9s ease-in-out infinite alternate}
+  @keyframes polishGlow{from{opacity:.75}to{opacity:1}}
+}
+#appsfx-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;border:1px solid rgba(30,25,20,.14);background:var(--card,#fff);color:inherit;box-shadow:0 8px 22px rgba(31,27,20,.22);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.92}
+#appsfx-toggle:hover{opacity:1}
+</style>
+<style id="ease-2026">
+/* ==== ease-2026: one job, one big primary action (accent #E9A13B) ==== */
+body{font-size:17px;line-height:1.6}
+section{padding:56px 0}
+.btn{border-radius:999px;padding:16px 28px;font-weight:700;min-height:56px;display:inline-flex;align-items:center;justify-content:center}
+.btn.ease-secondary,.nav a.cta{background:transparent!important;color:var(--navy)!important;border:1.5px solid var(--navy);box-shadow:none!important}
+.pcard .pbtn,.watch-btn{border-radius:999px;padding:16px 28px;font-weight:700;min-height:56px;background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
+.pcard.pop .pbtn{background:var(--amber);color:#3A2703;border-color:var(--amber)}
+@media (max-width:560px){section{padding:40px 0}}
+</style>
+<style id="artpass-2026">
+/* ==== artpass-2026: colour depth, illustrated scenes, paid-app finish (accent #1E2A44) ==== */
+body{background-image:radial-gradient(880px 460px at 108% -60px,#1E2A442E,transparent 60%),radial-gradient(760px 520px at -12% 34%,#E9A13B24,transparent 55%),linear-gradient(180deg,#1E2A4412 0,transparent 360px)}
+.art-scene{display:block;width:100%;margin:20px auto 6px;border-radius:26px;overflow:hidden;line-height:0;
+ box-shadow:0 24px 48px -18px rgba(35,25,18,.28),0 4px 14px rgba(35,25,18,.12),inset 0 0 0 1px rgba(255,255,255,.35)}
+.art-scene svg{display:block;width:100%;height:auto}
+.art-strip{display:flex;justify-content:center;align-items:center;gap:22px;padding:30px 0 2px;color:#1E2A44}
+.art-strip .ai{width:25px;height:25px;opacity:.8}
+.ai{display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;vertical-align:-.28em;color:#1E2A44;flex:0 0 auto}
+.ai svg{width:100%;height:100%}
+.step .num .ai,.step-no .ai{width:27px;height:27px;color:#1E2A44}
+.card,.step,.tier,.how-card,.pcard,.fcard,.prob-card,.problem-card,.circlecard,.railcard,.sigcard,.monthbox,.drop-card,.mini-card,.rule-card,.secret-card,.dream-card,.year-card,.gotcha-card,.ap-card,.nm-card,.reveal-card,.startcard,.ghostcard,.result-box,.statusbox,.mapbox,.passport-box,.voicebox,.searchbox,.paste-box,.cbox{
+ box-shadow:0 1px 2px rgba(35,25,18,.12),0 12px 26px -12px rgba(35,25,18,.28),inset 0 1px 0 rgba(255,255,255,.65);border:1px solid rgba(35,25,18,.07)}
+details{border:1px solid rgba(35,25,18,.07);box-shadow:0 1px 2px rgba(35,25,18,.12),0 10px 22px -12px rgba(35,25,18,.28),inset 0 1px 0 rgba(255,255,255,.65)}
+.cta,a.btn,button.btn,.btn-primary{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 55%);box-shadow:0 12px 26px -10px #1E2A4459,0 2px 6px rgba(35,25,18,.12),inset 0 1px 0 rgba(255,255,255,.5)}
+section h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin:13px auto 0;background:linear-gradient(90deg,#1E2A44,#E9A13B)}
+section:nth-of-type(even){background-image:radial-gradient(640px 220px at 50% -30px,#1E2A440D,transparent 70%)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+
+</style>
+</head>
+<body>
+<nav class="ux-nav" aria-label="Page navigation"><span class="ux-brand">PlainPaper</span><span class="ux-links"><a href="#ux-how">How it works</a><a href="#ux-price">Pricing</a><a href="#ux-faq">FAQ</a><a class="ux-join" href="https://docs.google.com/forms/d/e/1FAIpQLSdW6XO3O-QaUA92KJWN_G28vnzUEHj86v79KMSDAuCGoojhNw/viewform">Decode my letter — free</a></span></nav>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 2.5h8L19 7.5V21a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 21V4A1.5 1.5 0 0 1 6 2.5z" stroke="#E9A13B" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 2.5v5.5H19" stroke="#E9A13B" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="13.5" r="3.2" stroke="#fff" stroke-width="2"/><path d="M13.4 15.9L16 18.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      PlainPaper
+    </div>
+    <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdW6XO3O-QaUA92KJWN_G28vnzUEHj86v79KMSDAuCGoojhNw/viewform">Decode my letter</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Any letter. <span class="hl">Plain English.</span></h1>
+    <p class="lede">Medical bills, insurance letters, HOA notices, jury summons — the mail nobody can read. Photograph it, and PlainPaper sends back what it actually says: what it is, what you owe or must do, the deadline, and the exact next step.</p>
+    <a class="btn" href="#demo-explain">Explain my first document — free</a>
+    <div style="margin-top:12px"><a class="btn ease-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdW6XO3O-QaUA92KJWN_G28vnzUEHj86v79KMSDAuCGoojhNw/viewform">Decode my letter — free</a></div>
+    <div style="margin-top:12px;color:#8A94A9;font-size:.92rem">Free to join · Free: 2 letters a month · No card required</div>
+
+    <div class="sample">
+      <span class="stamp">Sample</span>
+      <h3>Your breakdown</h3>
+      <div class="from">Letter from: <span class="redact">Desert Valley Medical</span> · a sample with the private parts covered</div>
+      <div class="story-strip">
+        <span class="ss-label">Watched sender · the story so far</span>
+        Desert Valley Medical: <b>ER visit statement — $0 due</b> (info only, Nov 28) <span class="ss-arrow">&rarr;</span> <b>lab bill $48.20</b> (Dec 5) <span class="ss-arrow">&rarr;</span> <b>this letter</b> below. Because this sender is watched, each new breakdown opens with the ones before it — so a duplicate charge or a second deadline can&rsquo;t hide between separate letters.
+      </div>
+      <div class="brow">
+        <span class="bic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E2A44" stroke-width="2"/><path d="M12 11v5M12 7.8v.2" stroke="#B07E1E" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <div class="bl">What it is</div>
+        <div class="bv">A bill for the ER visit on <span class="redact">Oct 14</span> — the facility charge only. The doctor&rsquo;s bill comes separately.</div>
+      </div>
+      <div class="brow">
+        <span class="bic amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#1E2A44" stroke-width="2"/><path d="M12 6.8v10.4M15.2 9.2c-.7-1-1.8-1.4-3.2-1.4-1.8 0-3 .9-3 2.2 0 2.9 6.3 1.6 6.3 4.4 0 1.3-1.4 2.2-3.3 2.2-1.5 0-2.7-.6-3.4-1.6" stroke="#B07E1E" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <div class="bl">What you owe</div>
+        <div class="bv"><b>$412.60</b> — that&rsquo;s after your insurance paid its share. The $2,900 figure at the top is the full charge, not your amount.</div>
+      </div>
+      <div class="brow">
+        <span class="bic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#1E2A44" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#1E2A44" stroke-width="2" stroke-linecap="round"/><path d="M8.5 15.5l2.5 2.5 4.5-5" stroke="#B07E1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="bl">The deadline</div>
+        <div class="bv">Pay or set up a plan by <b>December 19</b>. After that it can go to collections.</div>
+      </div>
+      <div class="brow">
+        <span class="bic amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12h13M14 8.8L17.4 12 14 15.2" stroke="#1E2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="bl">Your next step</div>
+        <div class="bv">Call the number on page 2 and ask for an itemized bill before you pay — two of the charges look like duplicates.</div>
+      </div>
+      <div class="fine">A made-up example, so you can see the shape. Your real breakdown is written from your real letter — and your photo is deleted once it&rsquo;s written.</div>
+    </div>
+  </div>
+</section>
+<figure class="art-scene" aria-hidden="true"><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="ppsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE6F5"/><stop offset="1" stop-color="#FAF6EF"/></linearGradient><radialGradient id="ppglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="680" height="300" fill="url(#ppsky)"/><g transform="translate(90,46) scale(0.8)" fill="#fff" opacity="0.8"><ellipse cx="0" cy="0" rx="34" ry="15"/><ellipse cx="24" cy="-7" rx="26" ry="18"/><ellipse cx="-25" cy="-5" rx="22" ry="13"/><ellipse cx="2" cy="6" rx="36" ry="11"/></g><g transform="translate(590,56) scale(0.65)" fill="#fff" opacity="0.75"><ellipse cx="0" cy="0" rx="34" ry="15"/><ellipse cx="24" cy="-7" rx="26" ry="18"/><ellipse cx="-25" cy="-5" rx="22" ry="13"/><ellipse cx="2" cy="6" rx="36" ry="11"/></g><path d="M0 218 Q120 168 260 205 T680 195 V300 H0 Z" fill="#C9D4E8"/><path d="M0 252 Q170 210 350 240 T680 232 V300 H0 Z" fill="#A9BBD9"/><ellipse cx="300" cy="262" rx="165" ry="10" fill="#2b1c10" opacity="0.16"/><g transform="translate(150,84)"><rect x="0" y="52" width="300" height="150" rx="12" fill="#2C3D63"/><path d="M0 64 L150 140 L300 64 L300 190 a12 12 0 0 1-12 12 H12 a12 12 0 0 1-12-12z" fill="#1E2A44"/><rect x="34" y="6" width="232" height="128" rx="10" fill="#FFFDF8"/><rect x="52" y="26" width="120" height="9" rx="4.5" fill="#26324B"/><rect x="52" y="46" width="196" height="7" rx="3.5" fill="#C6CFDF"/><rect x="52" y="60" width="196" height="7" rx="3.5" fill="#C6CFDF"/><rect x="52" y="74" width="150" height="7" rx="3.5" fill="#C6CFDF"/><rect x="52" y="94" width="86" height="20" rx="10" fill="#E9A13B"/><text x="95" y="108" font-size="11.5" fill="#26324B" text-anchor="middle" font-weight="700" font-family="inherit">PLAIN WORDS</text><path d="M0 52 L150 128 L300 52 L272 20 a16 16 0 0 0-12-6 H40 a16 16 0 0 0-12 6z" fill="#3A4E7C"/></g><g transform="translate(492,168)"><circle r="40" fill="#fff" opacity=".28"/><circle r="40" fill="none" stroke="#26324B" stroke-width="7"/><path d="M28 28 L58 58" stroke="#26324B" stroke-width="11" stroke-linecap="round"/><path d="M-18 2 a20 20 0 0 1 14-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></g><g transform="translate(96,196)"><rect x="0" y="0" width="86" height="58" rx="12" fill="#FFFDF8" stroke="#EAE1D0" stroke-width="2"/><path d="M43 10 l14 5 v10 c0 9-6 15-14 18-8-3-14-9-14-18 V15z" fill="#E9A13B"/><path d="M36 26 l5 5 10-10" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></g><path transform="translate(596,116) scale(0.8)" fill="#E9A13B" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/><path transform="translate(66,120) scale(0.6)" fill="#2C3D63" d="M0-10 L2.4-2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4-2.4 Z"/></svg></figure>
+
+<section id="demo-explain" style="max-width:640px;margin:28px auto;padding:0 18px;">
+    <div style="background:rgba(127,127,127,.07);border:1.5px solid rgba(127,127,127,.28);border-radius:18px;padding:22px;">
+      <h3 style="margin:0 0 6px;font-size:1.25rem;">😰 Try it on a scary line</h3>
+      <p style="margin:0 0 14px;opacity:.75;">Real letters sound like this:</p>
+      <p style="margin:0 0 14px;opacity:.75;">Demo only: this explains the sample line right here on this page — no signup, and nothing you type or tap here is sent anywhere.</p>
+      <p id="ppLine" style="font-style:italic;margin-top:14px;font-size:1.02rem;line-height:1.55;min-height:3.2em;">“Pursuant to the terms of your agreement, failure to remit the outstanding balance within the statutory cure period may result in referral of the obligation for third-party collection activity.”</p>
+      <button type="button" style="border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;" onclick="ppPlain(this)">Say it plain →</button>
+      <script>
+      function ppWatch(){
+        document.getElementById('ppWatchLink').classList.add('show');
+        var b = document.getElementById('ppWatchBtn');
+        b.textContent = '👁 Watching Desert Valley Medical ✓';
+        b.classList.add('watching');
+        b.disabled = true;
+      }
+      function ppPlain(btn){
+        document.getElementById('ppLine').textContent = "\u201CIf you don't pay what you owe by the deadline in this letter, they can send the bill to a collections agency.\u201D — That's it. That's the whole threat, in one honest sentence. Your breakdown does this to every line, then tells you the deadline and the exact next step.";
+        btn.disabled = true;
+      }
+      </script>
+    </div>
+  </section>
+
+
+
+<div class="ux-steps" aria-label="Your steps"><a href="#ux-how"><b>Step 1 of 3</b>See how it works</a><span aria-hidden="true">&rarr;</span><a href="#ux-price"><b>Step 2 of 3</b>See pricing</a><span aria-hidden="true">&rarr;</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdW6XO3O-QaUA92KJWN_G28vnzUEHj86v79KMSDAuCGoojhNw/viewform"><b>Step 3 of 3</b>Decode my letter — free</a></div>
+<section style="padding-top:6px">
+  <div class="wrap">
+    <h2 id="ux-how">How it works</h2>
+    <p class="sub">From scary letter to handled — here&rsquo;s the whole process, in pictures. Built for the kitchen-table pile of mail, not for people who enjoy paperwork.</p>
+    <div class="grid g3">
+      <div class="card how-card">
+        <img src="images/step1-snap.jpg" alt="A person at a kitchen table photographing a paper letter with their phone">
+        <div class="how-body">
+          <span class="step-num">1</span>
+          <h3>Snap the letter</h3>
+          <p>Sign up once, then reply to our email with a clear photo of any bill, notice, denial, or confusing letter — every page, front and back. A phone camera is all it takes; no scanner, no app to learn.</p>
+        </div>
+      </div>
+      <div class="card how-card">
+        <img src="images/step2-plain.jpg" alt="A tangled, confusing letter on a phone screen turning into a short, tidy summary with checkmarks">
+        <div class="how-body">
+          <span class="step-num">2</span>
+          <h3>Get it in plain English</h3>
+          <p>We read the whole thing — fine print included — and send back what it says, what it wants from you, and your deadline. No jargon left standing.</p>
+        </div>
+      </div>
+      <div class="card how-card">
+        <img src="images/step3-reply.jpg" alt="A relieved person sending a reply, shown as a paper plane carrying an envelope">
+        <div class="how-body">
+          <span class="step-num">3</span>
+          <h3>Know your next move</h3>
+          <p>Every breakdown ends with the exact next step and the date it&rsquo;s due by. When a reply is needed, you get a ready-to-send one — written for you, in your voice. And on Plus, that deadline is forwarded straight into your DueDate list, so it&rsquo;s watched for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>What it does for you</h2>
+    <p class="sub">Understanding the letter is only half of it. Here&rsquo;s the other half.</p>
+    <div class="benefit">
+      <img src="images/benefit-shield.jpg" alt="An amber shield with a checkmark standing guard over a stack of bills, one bill marked with a red X">
+      <div class="brows">
+        <div class="brow2">
+          <span class="bicon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#1E2A44" stroke-width="2"/><path d="M12 6.8v10.4M15.2 9.2c-.7-1-1.8-1.4-3.2-1.4-1.8 0-3 .9-3 2.2 0 2.9 6.3 1.6 6.3 4.4 0 1.3-1.4 2.2-3.3 2.2-1.5 0-2.7-.6-3.4-1.6" stroke="#B07E1E" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div>
+            <h3>Save money</h3>
+            <p>Billing errors, double charges, and fees you don&rsquo;t owe get spotted and flagged <i>before</i> you pay them — not after the money&rsquo;s gone.</p>
+          </div>
+        </div>
+        <div class="brow2">
+          <span class="bicon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6L12 3z" stroke="#1E2A44" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12l2.3 2.3 4.2-4.6" stroke="#B07E1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Fight back</h3>
+            <p>When a bill or a claim decision is wrong, you get a clear dispute reply that cites the facts — so you&rsquo;re not just saying &ldquo;this isn&rsquo;t right,&rdquo; you&rsquo;re showing it, in writing.</p>
+          </div>
+        </div>
+        <div class="brow2">
+          <span class="bicon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#1E2A44" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#1E2A44" stroke-width="2" stroke-linecap="round"/><path d="M8.5 15.5l2.5 2.5 4.5-5" stroke="#B07E1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Never miss a deadline</h3>
+            <p>Every date that matters is pulled out of the fine print and flagged up front — with what happens if it passes, while there&rsquo;s still time to act.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="honest">PlainPaper explains letters and drafts replies. It isn&rsquo;t a law firm, and no breakdown can promise how a dispute comes out — what it does promise is that your side gets stated clearly, with the facts, and on time.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Watch this sender</h2>
+    <p class="sub">Some senders don&rsquo;t write once — a hospital sends the facility bill, then the doctor&rsquo;s bill, then a follow-up. Tap <b>Watch this sender</b> on any breakdown — a hospital, an insurer, an agency — and every new letter from that sender is linked to the earlier breakdown, so the story stays together instead of starting over.</p>
+    <div class="watch-demo">
+      <h3 style="font-size:1.2rem;margin-bottom:.15em">Desert Valley Medical</h3>
+      <div style="color:#8A94A9;font-size:.92rem;margin-bottom:1.1em">Your earlier breakdown: ER facility bill — <b>$412.60</b>, pay or set up a plan by <b>December 19</b>. It noted: &ldquo;The doctor&rsquo;s bill comes separately.&rdquo;</div>
+      <button class="watch-btn" type="button" id="ppWatchBtn" onclick="ppWatch()">👁 Watch this sender</button>
+      <div class="watch-link" id="ppWatchLink" role="status">
+        <b>🔗 New letter linked — same story.</b><br>
+        A new letter from Desert Valley Medical just arrived: the doctor&rsquo;s bill for that same ER visit. Its breakdown opens linked to your earlier one above — amounts, deadlines, and next steps side by side, so a duplicate charge or a second deadline can&rsquo;t hide between two separate letters.
+      </div>
+      <p style="margin-top:14px;color:#8A94A9;font-size:.85rem">Try it: tap Watch, and the next letter from this sender lands already linked. Watching a sender never changes what a breakdown says — it just keeps the thread in one place. Unwatch anytime.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>What&rsquo;s inside every breakdown</h2>
+    <p class="sub">The same four answers, every time — plus the traps we spotted on the way through.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E2A44" stroke-width="2"/><path d="M12 11v5M12 7.8v.2" stroke="#B07E1E" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>What it is</h3>
+        <p>Who sent it, why it landed in your mailbox, and whether it&rsquo;s a bill, a notice, a warning, or just noise dressed up as urgent.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#1E2A44" stroke-width="2"/><path d="M12 6.8v10.4M15.2 9.2c-.7-1-1.8-1.4-3.2-1.4-1.8 0-3 .9-3 2.2 0 2.9 6.3 1.6 6.3 4.4 0 1.3-1.4 2.2-3.3 2.2-1.5 0-2.7-.6-3.4-1.6" stroke="#B07E1E" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>What you owe — or must do</h3>
+        <p>The real amount that&rsquo;s yours, separated from the scary number at the top. If it isn&rsquo;t money, it&rsquo;s the action: appear, respond, renew, sign.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="#1E2A44" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#1E2A44" stroke-width="2" stroke-linecap="round"/><path d="M12 12.5v3l2 1.4" stroke="#B07E1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>The deadline</h3>
+        <p>The date that actually matters — pulled out of the fine print and stated plainly, with what happens if it passes.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12h13M14 8.8L17.4 12 14 15.2" stroke="#1E2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>The exact next step</h3>
+        <p>One clear move: the number to call, the form to file, the words to say. Not a lecture — a next step.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z" stroke="#1E2A44" stroke-width="2" stroke-linejoin="round"/><path d="M4 18V5.5M8.5 8h7M8.5 11.5h4" stroke="#B07E1E" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>The jargon, decoded</h3>
+        <p>&ldquo;EOB,&rdquo; &ldquo;coinsurance,&rdquo; &ldquo;lien,&rdquo; &ldquo;assessment&rdquo; — every loaded word in the letter, translated into kitchen-table English.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3.5L22 20H2L12 3.5z" stroke="#1E2A44" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.2M12 17.2v.2" stroke="#B07E1E" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Watch-outs</h3>
+        <p>Duplicate charges, amounts that don&rsquo;t match the letter&rsquo;s own math, deadlines that conflict — flagged before you pay a cent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 id="ux-price">Simple pricing — Free to join</h2>
+    <p class="sub">Start free. Upgrade when the mail pile grows.</p>
+    <div class="grid g3 price" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+      <div class="card pcard">
+        <h3>Free</h3>
+        <div class="amt">$0</div>
+        <ul>
+          <li>2 letters decoded every month</li>
+          <li>Full plain-English breakdown</li>
+          <li>Deadline pulled out and stated plainly</li>
+          <li>The exact next step, every time</li>
+        </ul>
+        <a class="pbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdW6XO3O-QaUA92KJWN_G28vnzUEHj86v79KMSDAuCGoojhNw/viewform">Start free</a>
+      </div>
+      <div class="card pcard pop">
+        <span class="tag">FOR BUSY MAILBOXES</span>
+        <h3>Plus</h3>
+        <div class="amt">$4.99<small>/month</small></div>
+        <ul>
+          <li>Unlimited letters</li>
+          <li>Deadline reminders forwarded into your DueDate list</li>
+          <li>Priority turnaround</li>
+          <li>Every letter for your whole household</li>
+        </ul>
+        <a class="pbtn" href="https://buy.stripe.com/6oU14p2BC1RX9xg4brdnW0s">Go Plus — $4.99/month</a>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:1.4em;margin-bottom:0">Plus is open now — tap Go Plus to subscribe today. The free plan is always free, and no card is required to join it.</p>
+    <p class="sub" style="margin-top:.6em;margin-bottom:0">Plus deadlines ride on our sister app, <b>DueDate</b> — every deadline in your life, watched and reminded early.</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Your letter stays yours</h2>
+    <p class="sub">Three promises, in plain words — the same standard we&rsquo;d want for our own mail.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9.5 7V5A1.5 1.5 0 0 1 11 3.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l1 12A1.5 1.5 0 0 0 9 20.3h6A1.5 1.5 0 0 0 16.5 19l1-12" stroke="#1E2A44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v6M14 11v6" stroke="#B07E1E" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Read, then deleted</h3>
+        <p>Your letter photo is read to write your breakdown — and then the photo is deleted. We don&rsquo;t keep a drawer full of your mail.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#1E2A44" stroke-width="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="#1E2A44" stroke-width="2"/><circle cx="12" cy="15" r="1.8" fill="#B07E1E"/></svg></div>
+        <h3>Never sold, ever</h3>
+        <p>We never sell your information — not your letter, not your email, not anything. PlainPaper makes its money from Plus subscriptions, not from your data.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1E2A44" stroke-width="2"/><path d="M12 11v5M12 7.8v.2" stroke="#B07E1E" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Plain English, not legal advice</h3>
+        <p>A breakdown explains your letter in plain words. It isn&rsquo;t legal, medical, or financial advice — and when a letter needs a professional, the breakdown says so.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2 id="ux-faq">Fair questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What happens to the photo of my letter?</summary>
+        <p>It&rsquo;s read to write your breakdown, and then the photo is deleted. We keep your written breakdown so you can refer back to it, and we never sell your information — not your letter, not your email, not anything about you.</p>
+      </details>
+      <details>
+        <summary>How do I send the letter?</summary>
+        <p>Sign up on the form, and we&rsquo;ll email you. Just reply to that email with a clear photo of the letter — all the pages, front and back if there&rsquo;s printing there. A phone camera is fine; just make sure the words are readable.</p>
+      </details>
+      <details>
+        <summary>What kinds of letters can you decode?</summary>
+        <p>Medical bills, insurance letters and EOBs, HOA notices, jury summons, government letters, bank and card statements, collection notices — if it arrived on paper and reads like it was written by a committee, it&rsquo;s our kind of letter.</p>
+      </details>
+      <details>
+        <summary>How fast is my breakdown?</summary>
+        <p>Breakdowns are written and sent back by email. Most arrive the same day they&rsquo;re received; Plus members get priority turnaround.</p>
+      </details>
+      <details>
+        <summary>Is this legal advice?</summary>
+        <p>No. PlainPaper explains what a letter says in plain English — what it is, what&rsquo;s owed or required, the deadline, and a sensible next step. It is not legal, medical, or financial advice, and when a letter is serious enough to need a professional, your breakdown will tell you that plainly.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Your first 2 letters every month are free, with the full breakdown. Plus is $4.99/month for unlimited letters, priority turnaround, and deadline reminders forwarded into your DueDate list.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:6px">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>That letter on the counter isn&rsquo;t going to decode itself.</h2>
+      <p>Snap it, send it, and get back plain English — what it is, what you owe, and exactly what to do next.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdW6XO3O-QaUA92KJWN_G28vnzUEHj86v79KMSDAuCGoojhNw/viewform">Decode my letter — free</a>
+      <div class="fine">Free: 2 letters a month · Your photo is deleted after your breakdown is written</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="workshop" style="padding-top:10px">
+  <p class="workshop-main"><a href="https://www.sglifeinsurance.com/apps/">More Life Apps</a> · <a href="https://www.sglifeinsurance.com/games/">Play Games</a></p>
+</section>
+
+
+<div class="art-strip" aria-hidden="true"><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8L19 8.5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M13.5 3.5v5.5H19M8.5 13h7M8.5 16.5h7"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 11.8l2.2 2.2 3.8-3.8"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span class="ai" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div>
+<footer>
+  <div class="wrap">&copy; 2026 PlainPaper</div>
+</footer>
+
+<script data-polish="2026">
+/* ==== polish-2026: tasteful WebAudio UI sounds (flavor chime) — never autoplays; first tap creates the context ==== */
+(function(){
+  var FLAVOR="chime";
+  var muted=false; try{muted=localStorage.getItem("appsfx.muted")==="1";}catch(e){}
+  var ctx=null,master=null;
+  function ac(){ if(!ctx){ try{ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; ctx=new AC(); master=ctx.createGain(); master.gain.value=.5; master.connect(ctx.destination); }catch(e){ return null; } } if(ctx.state==="suspended"){ ctx.resume(); } return ctx; }
+  function tone(f,delay,dur,type,vol,slide){ if(!ac())return; var t=ctx.currentTime+delay; var o=ctx.createOscillator(),g=ctx.createGain(); o.type=type||"sine"; o.frequency.setValueAtTime(f,t); if(slide){ o.frequency.exponentialRampToValueAtTime(slide,t+dur); } g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+dur); o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05); }
+  function swish(dur,vol){ if(!ac())return; var t=ctx.currentTime; var len=Math.floor(ctx.sampleRate*dur); var buf=ctx.createBuffer(1,len,ctx.sampleRate); var d=buf.getChannelData(0); for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*(1-i/len); } var src=ctx.createBufferSource(); src.buffer=buf; var f=ctx.createBiquadFilter(); f.type="bandpass"; f.frequency.setValueAtTime(900,t); f.frequency.exponentialRampToValueAtTime(2600,t+dur); f.Q.value=.8; var g=ctx.createGain(); g.gain.value=vol; src.connect(f); f.connect(g); g.connect(master); src.start(t); }
+  function vary(f){ return f*(0.97+Math.random()*0.06); }
+  function tick(){ if(muted)return; if(FLAVOR==="pageturn"){ swish(.14,.10); return; } tone(vary(660),0,.07,"sine",.05); }
+  function flavorSound(){ if(muted||!ac())return;
+    if(FLAVOR==="jingle"){ tone(523.25,0,.16,"triangle",.10); tone(659.25,.09,.16,"triangle",.10); tone(783.99,.18,.22,"triangle",.11); tone(1046.5,.27,.30,"sine",.09); }
+    else if(FLAVOR==="sparkle"){ tone(1318.5,0,.14,"sine",.07); tone(1567.98,.06,.14,"sine",.07); tone(2093,.12,.20,"sine",.07); tone(2637,.18,.26,"sine",.05); }
+    else if(FLAVOR==="shimmer"){ tone(392,0,.7,"sine",.05,784); tone(587.33,.12,.55,"sine",.045); tone(880,.24,.5,"sine",.04); }
+    else if(FLAVOR==="lullaby"){ tone(659.25,0,.4,"triangle",.07); tone(783.99,.22,.4,"triangle",.06); tone(987.77,.44,.55,"triangle",.06); }
+    else if(FLAVOR==="pageturn"){ swish(.22,.13); tone(440,.05,.25,"sine",.035); tone(660,.16,.3,"sine",.03); }
+    else { tone(659.25,0,.18,"sine",.07); tone(880,.1,.28,"sine",.06); }
+  }
+  window.AppSfx={ tick:tick, success:flavorSound, flavor:flavorSound };
+  document.addEventListener("pointerdown",function(e){ var t=e.target; if(!t||!t.closest)return; if(t.closest("#appsfx-toggle"))return; var demo=t.closest("#demo,.demo,[class*=demo],[id*=demo]"); var hit=t.closest("button,a,input,select,textarea,[role=button]"); if(!hit)return; if(demo){ flavorSound(); } else { tick(); } },{capture:true,passive:true});
+  document.addEventListener("submit",function(){ flavorSound(); },true);
+  var btn=document.createElement("button"); btn.id="appsfx-toggle"; btn.type="button"; btn.setAttribute("aria-label","Toggle page sounds"); btn.title="Page sounds on/off"; btn.textContent=muted?"\uD83D\uDD07":"\uD83D\uDD0A";
+  btn.addEventListener("click",function(){ muted=!muted; try{localStorage.setItem("appsfx.muted",muted?"1":"0");}catch(e){} btn.textContent=muted?"\uD83D\uDD07":"\uD83D\uDD0A"; if(!muted){ tick(); } });
+  function mount(){ if(!document.getElementById("appsfx-toggle")) document.body.appendChild(btn); }
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",mount); } else { mount(); }
+})();
+</script>
+</body>
+</html>
