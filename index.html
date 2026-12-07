@@ -240,6 +240,8 @@ details.story-strip>summary.ss-label{display:flex;align-items:center;min-height:
 </head>
 <body>
 <nav class="ux-nav" aria-label="Page navigation"><span class="ux-brand">PlainMail</span><span class="ux-links"><a href="#ux-how">How it works</a><a href="#ux-price">Pricing</a><a href="#ux-faq">FAQ</a><a class="ux-join" href="#csSignup">Decode my letter — free</a></span></nav>
+<p class="ap-onjob" id="apOnJob">PlainMail explains any confusing letter in plain English and tells you your next step.</p>
+
 
 
 <section class="hero">
@@ -311,7 +313,7 @@ details.story-strip>summary.ss-label{display:flex;align-items:center;min-height:
     <p class="sub">From scary letter to handled — here&rsquo;s the whole process, in pictures. Built for the kitchen-table pile of mail, not for people who enjoy paperwork.</p>
     <div class="grid g3">
       <div class="card how-card">
-        <img src="images/step1-snap.jpg" alt="A person at a kitchen table photographing a paper letter with their phone">
+        <img src="images/step1-snap.jpg" alt="A person at a kitchen table photographing a paper letter with their phone" onerror="this.style.display='none'">
         <div class="how-body">
           <span class="step-num">1</span>
           <h3>Snap the letter</h3>
@@ -319,7 +321,7 @@ details.story-strip>summary.ss-label{display:flex;align-items:center;min-height:
         </div>
       </div>
       <div class="card how-card">
-        <img src="images/step2-plain.jpg" alt="A tangled, confusing letter on a phone screen turning into a short, tidy summary with checkmarks">
+        <img src="images/step2-plain.jpg" alt="A tangled, confusing letter on a phone screen turning into a short, tidy summary with checkmarks" onerror="this.style.display='none'">
         <div class="how-body">
           <span class="step-num">2</span>
           <h3>Get it in plain English</h3>
@@ -327,7 +329,7 @@ details.story-strip>summary.ss-label{display:flex;align-items:center;min-height:
         </div>
       </div>
       <div class="card how-card">
-        <img src="images/step3-reply.jpg" alt="A relieved person sending a reply, shown as a paper plane carrying an envelope">
+        <img src="images/step3-reply.jpg" alt="A relieved person sending a reply, shown as a paper plane carrying an envelope" onerror="this.style.display='none'">
         <div class="how-body">
           <span class="step-num">3</span>
           <h3>Know your next move</h3>
@@ -343,7 +345,7 @@ details.story-strip>summary.ss-label{display:flex;align-items:center;min-height:
     <h2>What it does for you</h2>
     <p class="sub">Understanding the letter is only half of it. Here&rsquo;s the other half.</p>
     <div class="benefit">
-      <img src="images/benefit-shield.jpg" alt="An amber shield with a checkmark standing guard over a stack of bills, one bill marked with a red X">
+      <img src="images/benefit-shield.jpg" alt="An amber shield with a checkmark standing guard over a stack of bills, one bill marked with a red X" onerror="this.style.display='none'">
       <div class="brows">
         <div class="brow2">
           <span class="bicon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#1E2A44" stroke-width="2"/><path d="M12 6.8v10.4M15.2 9.2c-.7-1-1.8-1.4-3.2-1.4-1.8 0-3 .9-3 2.2 0 2.9 6.3 1.6 6.3 4.4 0 1.3-1.4 2.2-3.3 2.2-1.5 0-2.7-.6-3.4-1.6" stroke="#B07E1E" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -963,5 +965,92 @@ window.__ls={ product:"plainpaper", features:{ listen:{ supported:function(){ret
   ['baStory','bvWrap','wb-pp-sec'].forEach(function(id){ var el=document.getElementById(id); if(el) det.appendChild(el); });
 })();
 </script>
+
+<style id="ap-style">
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px}
+.ap-onjob{max-width:680px;margin:16px auto 8px;padding:0 16px;text-align:center;font-weight:800;font-size:1.05rem;line-height:1.45}
+.ap-week{max-width:680px;margin:12px auto;padding:12px 16px;border:1.5px dashed rgba(127,127,127,.45);border-radius:16px;text-align:center;font-size:.98rem;line-height:1.5}
+.ap-week b{display:block;font-size:1.02rem;margin-bottom:4px}
+.ap-footer{margin:32px auto 24px;padding:0 16px;text-align:center;font-size:.9rem;opacity:.8}
+.ap-footer a{color:inherit;font-weight:700}
+.ap-replay{margin-left:8px;font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.ap-guide{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:520px;margin:0 auto;background:#fff;color:#1c2430;border:1.5px solid rgba(30,30,20,.25);border-radius:18px;box-shadow:0 18px 40px rgba(20,20,10,.28);padding:16px;text-align:left}
+.ap-guide h3{margin:0 0 6px;font-size:1.05rem;color:#1c2430}
+.ap-guide p{margin:0 0 12px;line-height:1.5;font-size:.97rem}
+.ap-guide .ap-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ap-guide .ap-go{min-height:48px;padding:12px 22px;border-radius:999px;border:none;background:#1E2A44;color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.ap-guide .ap-skip{min-height:48px;padding:12px 16px;border-radius:999px;border:1.5px solid rgba(30,30,20,.3);background:transparent;color:#1c2430;font:inherit;font-weight:700;cursor:pointer}
+.ap-guide .ap-step{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.ap-hl{outline:3px solid #E9A13B!important;outline-offset:3px;border-radius:12px}
+.ap-unlock{position:fixed;inset:0;z-index:9999;background:rgba(20,20,15,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.ap-unlock.ap-show{display:flex}
+.ap-unlock .ap-card{background:#fff;color:#1c2430;border-radius:20px;max-width:440px;width:100%;padding:24px;text-align:left;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.ap-unlock h3{margin:0 0 8px;color:#1c2430}
+.ap-unlock p{margin:0 0 16px;line-height:1.55}
+.ap-unlock .ap-row{display:flex;gap:8px;flex-wrap:wrap}
+.ap-unlock a.ap-plus{min-height:48px;padding:12px 22px;border-radius:999px;background:#1E2A44;color:#fff;font-weight:900;text-decoration:none;display:inline-flex;align-items:center}
+.ap-unlock button{min-height:48px;padding:12px 18px;border-radius:999px;border:1.5px solid rgba(30,30,20,.3);background:transparent;color:#1c2430;font:inherit;font-weight:700;cursor:pointer}
+</style>
+<footer class="ap-footer" id="apFooter">More from GoldTouch Studio &middot; <a href="https://apps.goldtouchstudio.com">See all apps</a><button type="button" class="ap-replay" id="apReplay">Replay the quick guide</button></footer>
+
+<script id="ap-script-plainpaper">
+(function(){"use strict";
+var ONJOB="PlainMail explains any confusing letter in plain English and tells you your next step.";
+var GKEY='plainpaper.guide.v1';
+function gflag(){try{return localStorage.getItem(GKEY);}catch(e){return 'done';}}
+function gset(v){try{localStorage.setItem(GKEY,v);}catch(e){}}
+function countNow(){var b=document.querySelector('#demo-explain button[onclick]');return (b&&b.disabled)?1:0;}
+var card=document.createElement('div');card.className='ap-guide';card.id='apGuide';card.hidden=true;
+card.innerHTML='<div class="ap-step" id="apStepLabel"></div><h3 id="apGuideTitle"></h3><p id="apGuideText"></p><div class="ap-row"><button type="button" class="ap-go" id="apGo"></button><button type="button" class="ap-skip" id="apSkip">Skip guide</button></div>';
+document.body.appendChild(card);
+var step=0,baseline=0,poll=null;
+function show(n){
+  step=n;
+  document.getElementById('apStepLabel').textContent='Quick guide \u00b7 step '+(n+1)+' of 3';
+  var T=document.getElementById('apGuideTitle'),X=document.getElementById('apGuideText'),B=document.getElementById('apGo');
+  if(n===0){T.textContent='Welcome \u2014 here is the one job of this app';X.textContent=ONJOB;B.textContent='Start';}
+  if(n===1){T.textContent='Make your first one';X.textContent="Scroll to \u201cTry it on a scary line\u201d and tap Say it plain. That is your first letter explained \u2014 the same plain-English treatment every real letter gets.";B.textContent='Show me where';baseline=countNow();}
+  if(n===2){T.textContent='Done \u2014 that is yours now';X.textContent='Your first item is saved on this device. Everything else lives under More options whenever you want it.';B.textContent='Finish';}
+  card.hidden=false;
+}
+function hide(){card.hidden=true;if(poll){clearInterval(poll);poll=null;}}
+document.getElementById('apGo').addEventListener('click',function(){
+  if(step===0){show(1);return;}
+  if(step===1){var sec=document.getElementById('demo-explain');if(sec)sec.scrollIntoView({block:'center'});var b=document.querySelector('#demo-explain button[onclick]');if(b){b.classList.add('ap-hl');setTimeout(function(){b.classList.remove('ap-hl');},4000);}
+    if(poll)clearInterval(poll);
+    poll=setInterval(function(){if(countNow()>baseline){clearInterval(poll);poll=null;show(2);}},600);
+    return;}
+  gset('done');hide();
+});
+document.getElementById('apSkip').addEventListener('click',function(){gset('skipped');hide();});
+var replay=document.getElementById('apReplay');
+if(replay)replay.addEventListener('click',function(){show(0);});
+if(!gflag())show(0);
+
+/* Graceful images: a missing how-it-works / benefit image hides itself instead of
+   showing a broken-image glyph; the card text keeps its own layout. */
+document.querySelectorAll('img[src*="images/"]').forEach(function(img){
+  img.addEventListener('error',function(){img.style.display='none';});
+  if(img.complete&&img.naturalWidth===0&&img.src)img.style.display='none';
+  if(!img.getAttribute('onerror'))img.setAttribute('onerror',"this.style.display='none'");
+});
+/* Unlock: free plan covers 2 letters a month; fires when a 3rd letter is opened in
+   the Sender's Desk during this session, once per session. */
+function ppRead(){try{var v=JSON.parse(localStorage.getItem('plainpaper.bv.v1')||'null');return (v&&v.read)?v.read.length:0;}catch(e){return 0;}}
+var pu0=ppRead();
+var unlock=document.createElement('div');unlock.className='ap-unlock';unlock.id='apUnlock';
+unlock.innerHTML='<div class="ap-card"><h3>That is more letters than the free plan covers</h3><p>Free PlainMail explains 2 letters a month. Plus explains unlimited letters for $4.99/month, with priority turnaround.</p><div class="ap-row"><a class="ap-plus" href="#" data-ap-stripe="1">Go Plus \u2014 $4.99/month</a><button type="button" id="apUnlockClose">Not now</button></div></div>';
+document.body.appendChild(unlock);
+var apSrc=document.querySelector('a[href*="buy.stripe.com"]');var apA=unlock.querySelector('a.ap-plus');if(apSrc&&apA)apA.href=apSrc.href;
+document.getElementById('apUnlockClose').addEventListener('click',function(){unlock.classList.remove('ap-show');});
+setInterval(function(){
+  var n=ppRead();
+  if(n>=3&&n>pu0){var go=true;try{if(sessionStorage.getItem('plainpaper.unlock.v1'))go=false;else sessionStorage.setItem('plainpaper.unlock.v1','1');}catch(e){}
+    if(go)unlock.classList.add('ap-show');pu0=n;}
+},900);
+
+})();
+</script>
+
 </body>
 </html>
