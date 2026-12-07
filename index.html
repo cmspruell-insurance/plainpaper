@@ -1052,5 +1052,87 @@ setInterval(function(){
 })();
 </script>
 
+
+<style id="pt-style-plainpaper">
+/* I1 Today view for the mail-day digest (additive, pt- namespace): spacing 4/8/12/16/24/32 */
+.pt-sec{max-width:680px;margin:24px auto;padding:0 16px}
+.pt-card{background:#fff;border:1.5px solid #EAE1D0;border-radius:20px;padding:20px;text-align:left}
+.pt-card h3{margin:0 0 4px;font-size:1.15rem}
+.pt-sub{color:#54617C;font-size:.95rem;margin:0 0 12px;line-height:1.5}
+.pt-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.pt-toggle button{min-height:48px;padding:12px 20px;border-radius:999px;border:1.5px solid #1E2A44;background:transparent;color:#1E2A44;font:inherit;font-weight:800;cursor:pointer}
+.pt-toggle button[aria-pressed="true"]{background:#1E2A44;color:#fff}
+.pt-letter{padding:12px 0;border-top:1.5px dashed #EAE1D0}
+.pt-letter .pt-when{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A94A9}
+.pt-letter .pt-what{font-weight:700;margin:2px 0}
+.pt-letter .pt-detail{font-size:.92rem;color:#44506A;line-height:1.45}
+.pt-quiet{margin:16px 0 0;padding:12px 16px;background:rgba(127,127,127,.07);border-radius:12px;font-size:.95rem;line-height:1.5}
+.pt-empty{color:#8A94A9;font-size:.95rem;padding:8px 0}
+</style>
+<script id="pt-script-plainpaper">
+/* I1 Today view for the PlainMail mail-day digest (additive only).
+   Data: the digest letters already on this page (the watched sender's
+   .ba-item letters: sender, date label, subject, detail) plus the read state
+   already kept in plainpaper.bv.v1. No backend is invented.
+   Actionable today = a letter dated "Today", or a letter not yet read.
+   Everything else collapses into a one-line "quiet today" list per sender.
+   The chosen view is stored ONLY under the new key plainpaper.today.v1. */
+(function(){
+"use strict";
+var KEY='plainpaper.today.v1';
+function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&typeof v==='object') return v; }catch(e){} return {view:'today'}; }
+function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+function readSubjects(){ try{ var v=JSON.parse(localStorage.getItem('plainpaper.bv.v1')||'null'); return (v&&Array.isArray(v.read))?v.read:[]; }catch(e){ return []; } }
+function letters(){
+  var read=readSubjects();
+  return Array.prototype.map.call(document.querySelectorAll('.ba-item'), function(el){
+    var w=el.querySelector('.ba-what'), d=el.querySelector('.ba-detail'), when=el.querySelector('.ba-when');
+    var subject=w?w.textContent.trim():'Letter';
+    return { sender:'Desert Valley Medical', subject:subject,
+      detail:d?d.textContent.trim():'', when:when?when.textContent.replace('Newest','').trim():'',
+      read: read.indexOf(subject)>-1 };
+  });
+}
+function isActionable(l){ return l.when==='Today' || !l.read; }
+function classify(ls){ var a=[], q=[]; ls.forEach(function(l){ (isActionable(l)?a:q).push(l); }); return {actionable:a, quiet:q}; }
+var sec=document.createElement('section'); sec.className='pt-sec'; sec.id='ptToday';
+sec.setAttribute('aria-label','Mail-day digest: Today view');
+sec.innerHTML='<div class="pt-card"><h3>Mail-day digest \u2014 Today</h3>'
+ +'<p class="pt-sub">Only senders with something actionable today are surfaced: a letter that arrived today, or one you have not read yet. Everyone else collapses into the quiet list, so quiet mail does not nag.</p>'
+ +'<div class="pt-toggle" role="group" aria-label="Digest view">'
+ +'<button type="button" id="ptBtnToday" aria-pressed="true">Today</button>'
+ +'<button type="button" id="ptBtnAll" aria-pressed="false">All letters</button></div>'
+ +'<div id="ptBody"></div></div>';
+var anchor=document.getElementById('bvWrap')||document.querySelector('.watch-demo');
+/* The Sender's Desk lives inside the collapsed #pmMoreTools "More options"
+   details (declutter layer) — the Today view is the digest's front door, so
+   it goes BEFORE that details wrapper, not inside it. */
+var target=anchor;
+if(anchor&&anchor.closest){ var det=anchor.closest('details'); if(det) target=det; }
+if(target&&target.parentNode) target.parentNode.insertBefore(sec, target); else document.body.appendChild(sec);
+function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+function letterHtml(l){ return '<div class="pt-letter"><div class="pt-when">'+esc(l.when)+(l.read?'':' \u00b7 unread')+'</div><div class="pt-what">'+esc(l.subject)+'</div><div class="pt-detail">'+esc(l.detail)+'</div></div>'; }
+function render(){
+  var view=load().view==='all'?'all':'today';
+  document.getElementById('ptBtnToday').setAttribute('aria-pressed', String(view==='today'));
+  document.getElementById('ptBtnAll').setAttribute('aria-pressed', String(view==='all'));
+  var ls=letters(); var c=classify(ls); var body=document.getElementById('ptBody');
+  if(view==='all'){ body.innerHTML = ls.length? ls.map(letterHtml).join('') : '<p class="pt-empty">No letters in the digest yet.</p>'; return c; }
+  var html = c.actionable.length ? c.actionable.map(letterHtml).join('') : '<p class="pt-empty">Nothing actionable today \u2014 every sender is quiet.</p>';
+  if(c.quiet.length){
+    var bySender={}; c.quiet.forEach(function(l){ (bySender[l.sender]=bySender[l.sender]||[]).push(l); });
+    var lines=Object.keys(bySender).map(function(name){ var arr=bySender[name];
+      return esc(name)+' \u2014 '+arr.length+' earlier letter'+(arr.length===1?'':'s')+', nothing needs you today (latest '+esc(arr[arr.length-1].when)+')'; });
+    html += '<p class="pt-quiet"><b>Quiet today:</b> '+lines.join(' \u00b7 ')+'</p>';
+  }
+  body.innerHTML=html; return c;
+}
+document.getElementById('ptBtnToday').addEventListener('click', function(){ var o=load(); o.view='today'; save(o); render(); });
+document.getElementById('ptBtnAll').addEventListener('click', function(){ var o=load(); o.view='all'; save(o); render(); });
+render();
+window.__pptoday={ letters:letters, classify:function(){ return classify(letters()); }, render:render, isActionable:isActionable, key:KEY };
+})();
+</script>
+
 </body>
 </html>
