@@ -1403,5 +1403,116 @@ function init(){
 </script>
 <!-- /DEC10 plainpaper -->
 
+
+
+
+<!-- DEC12 plainpaper #8: Sticker Sender Mark (additive only).
+     Each watched sender in the mail-day digest gets a cut-out sticker
+     mark made from their latest subject's key object word, so scanning
+     the digest is visual.
+     SUMMARIES ONLY: records are built from the same sender + subject +
+     date data the app already shows (the .ba-item letter summaries and
+     the sample story strip, exactly like the DEC11 sender sprint) —
+     letter body/detail text (.ba-detail) is NEVER read.
+     The key object word is derived locally from the subject text:
+     the longest noun-like token (alphabetic, 3+ letters, not a common
+     filler word). Rendered as a sticker badge beside the sender in the
+     Sender's Desk head and in a marks strip inside the digest.
+     Presentational only: no storage keys, nothing sent anywhere. -->
+<style id="dec12-style-plainpaper">
+.dec12-mark{display:inline-block;background:#E9A13B;color:#1E2A44;font-weight:900;font-size:.85rem;line-height:1;padding:7px 13px;border-radius:58% 42% 55% 45%/52% 48% 52% 48%;border:3px solid #fff;box-shadow:0 3px 9px rgba(30,42,68,.3);transform:rotate(-3deg);vertical-align:middle;margin-left:10px;white-space:nowrap}
+.dec12-marks{margin:14px 0 4px;border-top:2px dashed #E4B95E;padding-top:12px;font-family:system-ui,sans-serif;color:#1E2A44;text-align:left}
+.dec12-marks h4{margin:0 0 4px;font-size:1.05rem;font-family:Georgia,serif;color:#1E2A44}
+.dec12-marks .dec12-intro{margin:0 0 8px;font-size:.9rem;line-height:1.5;color:#54617C}
+.dec12-marks .dec12-mrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px solid #F1E9D8}
+.dec12-marks .dec12-mname{font-weight:800}
+.dec12-marks .dec12-msubj{font-size:.88rem;color:#54617C}
+.dec12-marks .dec12-mark{margin-left:0}
+</style>
+<script id="dec12-script-plainpaper">
+(function(){
+"use strict";
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var STOP={the:1,and:1,for:1,your:1,you:1,this:1,that:1,with:1,from:1,are:1,was:1,has:1,have:1,per:1,via:1,its:1,our:1,all:1,any:1,new:1,now:1,due:1,total:1};
+function keyWord(subject){
+ var toks=String(subject||"").replace(/[^A-Za-z' -]/g," ").split(/[\s-]+/).filter(function(w){return w.length>=3&&/^[A-Za-z']+$/.test(w);});
+ var best="";
+ toks.forEach(function(w){var lw=w.toLowerCase();if(STOP[lw])return;if(w.length>best.length)best=w;});
+ if(!best&&toks.length)best=toks[0];
+ return best?best.charAt(0).toUpperCase()+best.slice(1):"Letter";
+}
+function watchedSender(){
+ var h=document.querySelector("#bvWrap .bv-desk-head h3");
+ if(h){ var c=h.cloneNode(true); var mk=c.querySelectorAll(".dec12-mark"); for(var i=0;i<mk.length;i++)mk[i].remove(); var tx=c.textContent.trim(); if(tx) return tx; }
+ var sh=document.querySelector("#baStory h3");
+ if(sh){ var mm=/\u2014\s*(.+)$/.exec(sh.textContent); if(mm) return mm[1].trim(); }
+ return "";
+}
+/* {sender, subject} records from summaries only — .ba-detail is never read. */
+function collect(){
+ var records=[], sender=watchedSender();
+ var strip=document.querySelector(".sample .story-strip");
+ if(strip){
+   var clone=strip.cloneNode(true);
+   var sum=clone.querySelector("summary"); if(sum) sum.remove();
+   var text=clone.textContent.replace(/\s+/g," ").trim();
+   var nm=/^([^:]{2,60}):/.exec(text); var sname=nm?nm[1].trim():"";
+   if(sname){
+     text.split(/\u2192/).forEach(function(part){
+       var p=part.trim().replace(/^[^:]{2,60}:\s*/,"");
+       var dm=new RegExp("\\b(?:"+MON.join("|")+")\\s+\\d{1,2}\\b").exec(p);
+       var cut=p.indexOf("("); var subj=(cut>-1?p.slice(0,cut):p).replace(/[\u2014-]\s*$/,"").trim();
+       if(subj&&dm) records.push({sender:sname,subject:subj});
+     });
+   }
+ }
+ /* Digest letters last, so the newest digest letter wins as "latest";
+    the letter flagged newest (.ba-new) is moved to the very end. */
+ if(sender){
+   var fresh=null;
+   Array.prototype.forEach.call(document.querySelectorAll(".ba-item"),function(el){
+     var w=el.querySelector(".ba-what"); if(!w) return;
+     var subj=w.textContent.trim(); if(!subj) return;
+     var rec={sender:sender,subject:subj};
+     if(el.classList.contains("ba-new")) fresh=rec; else records.push(rec);
+   });
+   if(fresh) records.push(fresh);
+ }
+ return records;
+}
+function latestBySender(){
+ var order=[], by={};
+ collect().forEach(function(r){ if(!by[r.sender]){by[r.sender]=r;order.push(r.sender);} by[r.sender]=r; });
+ return order.map(function(s){var r=by[s];return {sender:s,subject:r.subject,word:keyWord(r.subject)};});
+}
+function badge(word){var s=document.createElement("span");s.className="dec12-mark";s.setAttribute("data-dec12-word",word);s.textContent="\u2702 "+word;return s;}
+function build(){
+ var wrap=document.getElementById("bvWrap"); if(!wrap||document.getElementById("dec12Marks"))return !!wrap;
+ var marks=latestBySender(); if(!marks.length)return false;
+ var head=wrap.querySelector(".bv-desk-head h3");
+ if(head){var mine=marks.filter(function(m){return m.sender===head.textContent.trim();});if(mine.length&&!head.querySelector(".dec12-mark"))head.appendChild(badge(mine[0].word));}
+ var sec=document.createElement("div"); sec.className="dec12-marks"; sec.id="dec12Marks";
+ sec.setAttribute("data-dec12","plainpaper-sticker-marks");
+ var html='<h4>\u2702 Sticker Sender Marks</h4><p class="dec12-intro">A quick visual mark for each watched sender, made from the key word of their latest subject line \u2014 subjects and sender names only, letter text is never read.</p>';
+ sec.innerHTML=html;
+ marks.forEach(function(m){
+   var row=document.createElement("div"); row.className="dec12-mrow";
+   var b=badge(m.word);
+   var name=document.createElement("span"); name.className="dec12-mname"; name.textContent=m.sender;
+   var subj=document.createElement("span"); subj.className="dec12-msubj"; subj.textContent="latest: "+m.subject;
+   row.appendChild(b); row.appendChild(name); row.appendChild(subj);
+   sec.appendChild(row);
+ });
+ wrap.appendChild(sec);
+ return true;
+}
+var tries=0;
+var iv=setInterval(function(){tries++; if(build()||tries>40)clearInterval(iv);},300);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){build();});else build();
+window.__dec12plainpaper={keyWord:keyWord,collect:collect,latestBySender:latestBySender,marker:"dec12-sticker-sender-mark"};
+})();
+</script>
+<!-- /DEC12 plainpaper sticker -->
+
 </body>
 </html>
